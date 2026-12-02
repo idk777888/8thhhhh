@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Place for You 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #f6e9ed;
+  color: #604858;
+  text-align: center;
+}
+
+header {
+  padding: 35px 15px 15px;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: normal;
+  color: #a45d83;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #98788c;
+}
+
+.room {
+  max-width: 850px;
+  min-height: 480px;
+  margin: 20px auto;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px;
+  background: linear-gradient(#d9c5dd 0%, #eed9df 65%, #b58c9d 65%);
+  box-shadow: 0 10px 30px #9b748833;
+}
+
+.window {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 175px;
+  border: 9px solid #fff0e9;
+  border-radius: 90px 90px 8px 8px;
+  background: linear-gradient(#777d9c, #c2b5ca);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.window::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  width: 5px;
+  background: #fff0e9;
+}
+
+.window::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  height: 5px;
+  background: #fff0e9;
+}
+
+.moon {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  font-size: 35px;
+}
+
+.sofa {
+  position: absolute;
+  bottom: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 290px;
+  height: 100px;
+  border-radius: 35px 35px 18px 18px;
+  background: #a56d87;
+  box-shadow: inset 0 -12px #87546f;
+  cursor: pointer;
+}
+
+.sofa::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 45px;
+  background: #b78099;
+  border-radius: 20px;
+  bottom: 55px;
+  left: -15px;
+}
+
+.pillow {
+  position: absolute;
+  width: 65px;
+  height: 55px;
+  background: #e9c2d4;
+  border-radius: 15px;
+  bottom: 20px;
+  left: 25px;
+  z-index: 2;
+}
+
+.teddy {
+  position: absolute;
+  bottom: 125px;
+  left: calc(50% + 75px);
+  font-size: 65px;
+  cursor: pointer;
+  transition: transform .3s;
+}
+
+.teddy:hover {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.lamp {
+  position: absolute;
+  right: 55px;
+  bottom: 125px;
+  font-size: 65px;
+  cursor: pointer;
+}
+
+.plant {
+  position: absolute;
+  left: 55px;
+  bottom: 100px;
+  font-size: 65px;
+  cursor: pointer;
+}
+
+.art {
+  position: absolute;
+  top: 65px;
+  left: 55px;
+  background: #f8e8df;
+  border: 7px solid #a77d84;
+  padding: 17px;
+  font-size: 23px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.floor-note {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  font-size: 12px;
+  color: #fff0f4;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+button {
+  border: none;
+  background: #b77b9b;
+  color: white;
+  padding: 12px 19px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  transition: .2s;
+}
+
+button:hover {
+  background: #965e80;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.section {
+  max-width: 700px;
+  margin: 45px auto;
+  padding: 25px;
+}
+
+.section h2 {
+  color: #a45d83;
+  font-weight: normal;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.love-card {
+  background: #fff9fb;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px #a77d8420;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.love-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-answer {
+  display: none;
+  margin-top: 12px;
+  color: #a45d83;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.love-card.open .card-answer {
+  display: block;
+}
+
+.envelope {
+  max-width: 550px;
+  margin: 30px auto;
+  background: #fff9fb;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 5px 20px #a77d8420;
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  white-space: pre-wrap;
+  line-height: 1.9;
+  padding: 20px;
+  background: #fffdfd;
+  border-radius: 12px;
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+.secret {
+  display: none;
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 25px;
+  border-radius: 18px;
+  background: #f5e1eb;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 35px;
+  color: #a17c91;
+  font-size: 13px;
+}
+
+.dark {
+  filter: brightness(.65);
+}
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #895c79;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.teddy {
+  animation: float 3s ease-in-out infinite;
+}
+
+@media(max-width:600px) {
+  .room {
+    min-height: 420px;
+    margin: 15px;
+  }
+
+  .art { left: 15px; top: 35px; }
+  .plant { left: 12px; }
+  .lamp { right: 12px; }
+  .window { width: 145px; height: 150px; }
+  .sofa { width: 230px; }
+  .sofa::before { width: 250px; }
+  .teddy { left: calc(50% + 55px); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>A little place for you 💗</h1>
+  <p class="subtitle">A tiny corner of the internet that belongs to you.</p>
+</header>
+
+<div class="room" id="room">
+
+  <div class="window" id="window">
+    <div class="moon">🌙</div>
+  </div>
+
+  <div class="art" id="art">♡</div>
+  <div class="plant" id="plant">🪴</div>
+  <div class="lamp" id="lamp">🛋️</div>
+  <div class="teddy" id="teddy">🧸</div>
+
+  <div class="sofa" id="sofa">
+    <div class="pillow"></div>
+  </div>
+
+  <div class="floor-note">Take your time. There's nowhere else you need to be.</div>
+</div>
+
+<div class="controls">
+  <button id="lights">Turn the lights off ✨</button>
+  <button id="rainBtn">Make it rain 🌧️</button>
+  <button id="hugBtn">A little hug 🧸</button>
+  <button id="surpriseBtn">Surprise me 💌</button>
+</div>
+
+<section class="section">
+  <h2>Little things I want you to know</h2>
+  <p>Tap each little card. Some things deserve to be said more than once.</p>
+
+  <div class="card-grid">
+
+    <div class="love-card">
+      You're allowed to have bad days.
+      <div class="card-answer">
+        You don't have to be happy all the time. I love you on the ordinary days too.
+      </div>
+    </div>
+
+    <div class="love-card">
+      You don't need to be perfect.
+      <div class="card-answer">
+        I don't want some imaginary perfect version of you. I want you, exactly as you are.
+      </div>
+    </div>
+
+    <div class="love-card">
+      You're doing better than you think.
+      <div class="card-answer">
+        Please give yourself some of the patience and kindness you give everyone else.
+      </div>
+    </div>
+
+    <div class="love-card">
+      You make ordinary things special.
+      <div class="card-answer">
+        Even the most random conversations become my favourite memories when they're with you.
+      </div>
+    </div>
+
+    <div class="love-card">
+      You are so very loved.
+      <div class="card-answer">
+        On the days you forget, I hope this little place reminds you.
+      </div>
+    </div>
+
+    <div class="love-card">
+      One last thing...
+      <div class="card-answer">
+        I absolutely adore how cute you look when you're mad at me. Even when I'm in trouble. Especially then. ♡
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2>On days you forget...</h2>
+  <p>
+    You are not a burden. You are not difficult to love.
+    You don't have to earn affection by being cheerful, productive,
+    or having everything figured out.
+  </p>
+  <p>
+    You deserve kindness on your difficult days just as much as
+    you deserve it on your happiest ones.
+  </p>
+</section>
+
+<section class="section">
+  <h2>A letter, just for you 💌</h2>
+
+  <div class="envelope">
+    <p>There's something I wanted you to read.</p>
+    <button id="openLetter">Open your letter ♡</button>
+
+    <div class="letter" id="letter">
+myyyy babbyyy.....
+
+i dont really know anything at all. i only know that i love the way your smile makes your eyes sparkle brighter than any star. that i would give anything to be the reason you smile, every single day. i dont think i will ever be able to put into words how grateful i am for you. sometimes i genuinely sit and think about how lucky i am that, out of all the people in the world, i got to meet you, to know you, to have you. i am grateful for every conversation, every laugh, every stupid little moment. i am grateful for the way ordinary days feel special, just cause youre with me. most of all, i am grateful you exist in my life exactly as you are. i dont need you to be perfect because to me, the most beautiful thing is simple getting to know the real you and being there for all the different versions of you. you are loved more than my words can ever ever everrr explainn. i loveeee youuuu. sachiiiiii
+    </div>
+  </div>
+</section>
+
+<div class="secret" id="secret">
+  <h2>Okay, one secret. ♡</h2>
+  <p>
+    I hope you know that I could listen to you talk about absolutely
+    anything and never get bored.
+  </p>
+  <p>
+    And I hope you never forget how special you are to me.
+  </p>
+</div>
+
+<footer>
+  Made with a ridiculous amount of love. ♡
+  <br>
+  For Shanvi.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function toast(message) {
+  const t = $("toast");
+  t.textContent = message;
+  t.classList.add("show");
+
+  setTimeout(() => {
+    t.classList.remove("show");
+  }, 2200);
+}
+
+// Lights
+let lightsOff = false;
+
+$("lights").onclick = () => {
+  lightsOff = !lightsOff;
+  $("room").classList.toggle("dark", lightsOff);
+
+  $("lights").textContent = lightsOff
+    ? "Turn the lights on ☀️"
+    : "Turn the lights off ✨";
+};
+
+// Rain
+let raining = false;
+
+$("rainBtn").onclick = () => {
+  raining = !raining;
+
+  $("window").style.background = raining
+    ? "linear-gradient(#525b7d,#8793aa)"
+    : "linear-gradient(#777d9c,#c2b5ca)";
+
+  $("rainBtn").textContent = raining
+    ? "Stop the rain ☀️"
+    : "Make it rain 🌧️";
+
+  toast(raining ? "A little rainy evening 🌧️" : "The skies are clear ♡");
+};
+
+// Window
+$("window").onclick = () => {
+  toast("A little view of the night sky 🌙");
+};
+
+// Teddy
+$("teddy").onclick = () => {
+  toast("The teddy says you're very loved 🧸");
+  $("teddy").style.transform = "rotate(15deg) scale(1.2)";
+
+  setTimeout(() => {
+    $("teddy").style.transform = "";
+  }, 500);
+};
+
+// Sofa
+$("sofa").onclick = () => {
+  toast("Your favourite little resting place ♡");
+};
+
+// Plant
+$("plant").onclick = () => {
+  toast("A little reminder to grow at your own pace 🌱");
+};
+
+// Lamp
+$("lamp").onclick = () => {
+  toast("Cosy mode activated ✨");
+};
+
+// Cards
+document.querySelectorAll(".love-card").forEach(card => {
+  card.onclick = () => {
+    card.classList.toggle("open");
+  };
+});
+
+// Hug
+$("hugBtn").onclick = () => {
+  toast("Sending you the biggest virtual hug. 🧸💗");
+};
+
+// Surprise
+const surprises = [
+  "I hope something makes you smile today. ♡",
+  "You're someone's favourite person. Mine, actually.",
+  "Reminder: you're doing just fine.",
+  "I wish you could see yourself through my eyes.",
+  "You make my world a little softer.",
+  "I love all the little things that make you YOU."
+];
+
+$("surpriseBtn").onclick = () => {
+  const message = surprises[Math.floor(Math.random() * surprises.length)];
+  toast(message);
+};
+
+// Letter
+$("openLetter").onclick = () => {
+  const letter = $("letter");
+  const isOpen = letter.style.display === "block";
+
+  letter.style.display = isOpen ? "none" : "block";
+
+  $("openLetter").textContent = isOpen
+    ? "Open your letter ♡"
+    : "Close your letter ♡";
+};
+
+// Secret: tap the wall art five times
+let taps = 0;
+
+$("art").onclick = () => {
+  taps++;
+
+  if (taps >= 5) {
+    $("secret").style.display = "block";
+    $("secret").scrollIntoView({ behavior: "smooth" });
+    toast("You found a little secret! 💗");
+    taps = 0;
+  } else {
+    toast("Hmm... something is hiding here ♡");
+  }
+};
+</script>
+
+</body>
+</html>
